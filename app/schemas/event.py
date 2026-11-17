@@ -1,0 +1,1 @@
+# Pydantic: EventCreate, EventUpdate, EventResponse
