@@ -1,6 +1,7 @@
-#ustawienia (SECRET_KEY, DATABASE_URL)
+# ustawienia (SECRET_KEY, DATABASE_URL)
 
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
