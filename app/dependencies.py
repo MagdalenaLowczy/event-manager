@@ -1,6 +1,8 @@
-#get_db, get_current_user, require_role
-from sqlalchemy.ext.asyncio import AsyncSession
+# zależności do Depends: get_db, get_current_user (bierze token, dekoduje go funkcją z security.py,
+# ładuje użytkownika z bazy, w razie błędu 401), require_role.
 from collections.abc import AsyncGenerator
+
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from .databse import async_session
 
