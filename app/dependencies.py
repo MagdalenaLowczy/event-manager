@@ -4,7 +4,7 @@ from collections.abc import AsyncGenerator
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .databse import async_session
+from .database import async_session
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:

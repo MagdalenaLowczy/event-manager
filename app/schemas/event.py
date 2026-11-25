@@ -12,7 +12,7 @@ class EventCreate(BaseModel):
     description: str | None = None
     location: str | None = Field(None, max_length=200)
     status: EventStatus
-    # owner_id to zalogownay użytkownik
+    owner_id: int  # do zmiany przy dodaniu tokenów
 
 
 class EventUpdate(BaseModel):
