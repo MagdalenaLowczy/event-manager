@@ -6,7 +6,7 @@ from fastapi import FastAPI
 
 from . import models  # noqa: F401
 from .database import engine, Base
-from .routers import auth, events  # noqa: F401
+from .routers import auth, events
 
 
 @asynccontextmanager

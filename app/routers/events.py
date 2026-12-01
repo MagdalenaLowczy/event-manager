@@ -1,8 +1,9 @@
 # CRUD /event
 """2. Wydarzenia (events):
-- POST /events – tworzenie wydarzenia (wymaga auth)
-- GET /events – lista wydarzeń zalogowanego użytkownika (z paginacją: skip, limit)
-- GET /events/{event_id} – szczegóły wydarzenia (tylko właściciel lub admin)
+- done| POST /events – tworzenie wydarzenia (wymaga auth)
+- done| GET /events – lista wydarzeń zalogowanego użytkownika (z paginacją: skip, limit)
+- done| GET /events/{event_id} – szczegóły wydarzenia (tylko właściciel lub admin)
+
 - PUT /events/{event_id} – aktualizacja (tylko właściciel)
 - DELETE /events/{event_id} – usunięcie (właściciel lub admin)
 - PATCH /events/{event_id}/confirm – oznaczenie jako potwierdzone
@@ -13,17 +14,15 @@
 - GET /events?sort_by=event_date&order=asc – sortowanie (sort_by: created_at lub event_date; order: asc lub desc)
 """
 
-# narazie owner_id w danych wysyłanych do endpointu w schemas
-# potem dodam toekny i owner_id zniknie z danych wejściowych
 
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..dependencies import get_db
+from ..dependencies import get_db, get_current_user
 from ..models.event import Event
 from ..models.user import User
-from ..schemas.event import EventCreate, EventResponse, EventUpdate
+from ..schemas.event import EventCreate, EventResponse
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -46,7 +45,7 @@ async def create_event(
     db: AsyncSession = Depends(get_db),
 ):
 
-    event = Event(**data.model_dump(), owner_id=current_user)
+    event = Event(**data.model_dump(), owner_id=current_user.id)
 
     db.add(event)
     await db.flush()
@@ -58,7 +57,7 @@ async def create_event(
 async def read_events_list(
     skip: int = Query(0, ge=0),
     limit: int = Query(10, le=100),
-    # current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
 
@@ -76,7 +75,7 @@ async def read_events_list(
 @router.get("/events/{event_id}", response_model=EventResponse)
 async def read_event(
     event_id: int,
-    # current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
 
