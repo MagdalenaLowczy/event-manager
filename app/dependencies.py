@@ -17,7 +17,7 @@ from .models.user import User
 
 
 oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/auth/token"
+    tokenUrl="/auth/login"
 )  # odczytuje token z nagłówka żądania (Authorization: Bearer ...)
 
 
