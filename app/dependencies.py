@@ -1,5 +1,5 @@
 # zależności do Depends: get_db, get_current_user (bierze token, dekoduje go funkcją z security.py,
-# ładuje użytkownika z bazy, w razie błędu 401), require_role.
+# ładuje użytkownika z bazy, w razie błędu 401, require_role.
 
 from collections.abc import AsyncGenerator
 
@@ -14,6 +14,7 @@ from .config import SECRET_KEY, ALGORITHM
 from .database import async_session
 
 from .models.user import User
+
 
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/auth/token"

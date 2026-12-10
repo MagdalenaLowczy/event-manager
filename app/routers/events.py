@@ -1,4 +1,3 @@
-# CRUD /event
 """2. Wydarzenia (events):
 - done| POST /events – tworzenie wydarzenia (wymaga auth)
 - done| GET /events – lista wydarzeń zalogowanego użytkownika (z paginacją: skip, limit)
@@ -13,7 +12,6 @@
 - GET /events?priority=high – filtruj po priorytecie (low, medium, high)
 - GET /events?sort_by=event_date&order=asc – sortowanie (sort_by: created_at lub event_date; order: asc lub desc)
 """
-
 
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy import select
@@ -36,9 +34,7 @@ async def get_event_or_404(event_id: int, db: AsyncSession):
     return event
 
 
-@router.post(
-    "/events", response_model=EventResponse, status_code=status.HTTP_201_CREATED
-)
+@router.post("/", response_model=EventResponse, status_code=status.HTTP_201_CREATED)
 async def create_event(
     data: EventCreate,
     current_user: User = Depends(get_current_user),
@@ -53,7 +49,7 @@ async def create_event(
     return event
 
 
-@router.get("/events", response_model=list[EventResponse])
+@router.get("/", response_model=list[EventResponse])
 async def read_events_list(
     skip: int = Query(0, ge=0),
     limit: int = Query(10, le=100),
@@ -72,7 +68,7 @@ async def read_events_list(
     return events.scalars().all()
 
 
-@router.get("/events/{event_id}", response_model=EventResponse)
+@router.get("/{event_id}", response_model=EventResponse)
 async def read_event(
     event_id: int,
     current_user: User = Depends(get_current_user),
